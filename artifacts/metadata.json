@@ -1,0 +1,32 @@
+{
+  "model_version": "iris-logreg-bd5526fb5c31",
+  "schema_version": "1.0",
+  "units": "centimetres",
+  "features": [
+    "sepal_length_cm",
+    "sepal_width_cm",
+    "petal_length_cm",
+    "petal_width_cm"
+  ],
+  "artifact_sha256": "80a1fce5cb5e3851d5595418c1918eff175a3fc1a6210ebcf71730fce342afac",
+  "training_rows": 120,
+  "test_rows": 30,
+  "seed": 42,
+  "data_sha256": "6e592aace77bce225cd6af938de731a5798c8c30ee9cc5f1cd6abdea81e3bb25",
+  "correct": 28,
+  "support_check": {
+    "method": "Fifth-neighbour distance in training-scaled feature space",
+    "threshold": 1.7286940037253367,
+    "threshold_source": "99th percentile training leave-one-out distances",
+    "heldout_flagged": 0,
+    "heldout_total": 30,
+    "millimetre_stress_flagged": 30,
+    "stress_total": 30,
+    "limits": "This stress test measures a 10\u00d7 units mistake, not general out-of-distribution detection."
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "scikit_learn": "1.8.0",
+    "numpy": "2.3.5"
+  }
+}

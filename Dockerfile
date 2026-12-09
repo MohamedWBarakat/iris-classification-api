@@ -7,6 +7,8 @@ COPY requirements.txt .
 RUN python -m pip install --no-cache-dir -r requirements.txt
 
 COPY app.py model.py ./
+COPY static ./static
+RUN python model.py
 USER 10001:10001
 EXPOSE 8000
 CMD ["gunicorn", "--bind", "0.0.0.0:8000", "app:create_app()"]

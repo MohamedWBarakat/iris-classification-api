@@ -1,48 +1,52 @@
-# Iris Classification API
+# Iris Request Laboratory
 
-[![Docker smoke test](https://github.com/dw733/iris-classification-api/actions/workflows/docker.yml/badge.svg)](https://github.com/dw733/iris-classification-api/actions/workflows/docker.yml)
+A prediction is useful only when its input contract is clear. I built this service to show what happens before and after a small classifier answers: input validation, a frozen model version, a separate training-support check and an inspectable response.
 
-I wanted to make a model I could use outside a notebook. This is the portfolio version of my Iris project. It takes four flower measurements as JSON and sends back the predicted species.
+The request playground includes a valid example, a 10× units mistake, a missing field and a Boolean measurement. Inputs far from training support request human review instead of returning a species.
 
-I used a scikit-learn pipeline that scales the inputs and fits logistic regression. On a fixed 80/20 split, it predicted **28 of 30 held-out examples correctly (93.3%)**. That’s a small test set, so I use the result as a quick check. The API part is what I wanted to practice here.
+## Run locally
 
-## Try it with Docker
+Use Python 3.12 in an activated virtual environment.
+
+```bash
+python -m pip install -r requirements.txt
+python model.py
+python -m unittest -v
+python -m flask --app app:create_app run --host 127.0.0.1 --port 8000
+```
+
+Open http://127.0.0.1:8000. Training is a separate command; starting the API never calls fit. The repository includes a trained artifact and matching metadata. Rebuild after changing dependencies or training settings.
+
+## What is checked
+
+- Exactly four named, positive numeric measurements in centimetres. Strings, booleans, infinities, missing fields and extra fields are rejected.
+- The artifact checksum, feature order, schema version and scikit-learn version are verified before serving.
+- Fifth-neighbour distance is computed in the training scaler's feature space. Its threshold comes from training leave-one-out distances.
+- A prediction response identifies the model and schema version. Confidence is an uncalibrated probability, separate from the support rule.
+
+The fixed stratified test has 30 records. Logistic regression classifies 28 correctly (93.3%). The support check flags 0/30 ordinary held-out inputs and 30/30 inputs in the deliberate 10× units stress. This is one specific stress experiment, not evidence of general unfamiliar-input detection.
+
+[Model metadata](artifacts/metadata.json) · [Input and API tests](test_api.py) · [Recorded local handler latency](artifacts/latency.json)
+
+## Reproduce the latency check
+
+```bash
+python benchmark.py
+```
+
+The benchmark warms the service, then times 200 in-process Flask requests. It excludes sockets, network delay and concurrency. Browser latency is shown separately in the playground.
+
+## Docker
 
 ```bash
 docker build -t iris-api .
 docker run --rm -p 127.0.0.1:8000:8000 iris-api
 ```
 
-In another terminal, check the API and send a prediction.
+The image trains during the build and serves the saved artifact as a non-root user. Health is at /health, metadata at /metadata and inference at /predict.
 
-```bash
-curl http://127.0.0.1:8000/health
-curl -X POST http://127.0.0.1:8000/predict -H 'Content-Type: application/json' -d '{"sepal_length_cm":5.1,"sepal_width_cm":3.5,"petal_length_cm":1.4,"petal_width_cm":0.2}'
-```
+## Why this project
 
-In Windows PowerShell, try the same prediction with:
+This is a small flower benchmark used to practise reliable inference engineering. The useful parts transfer to other data products: explicit units, stable contracts, versioned outputs and useful failure states. The dataset's size limits performance conclusions.
 
-```powershell
-$measurements = @{
-    sepal_length_cm = 5.1
-    sepal_width_cm = 3.5
-    petal_length_cm = 1.4
-    petal_width_cm = 0.2
-} | ConvertTo-Json
-Invoke-RestMethod -Uri http://127.0.0.1:8000/predict -Method Post -ContentType 'application/json' -Body $measurements
-```
-
-The JSON prediction response is `{"species":"setosa"}`. Send all four named measurements as positive numbers in centimetres. If a measurement is missing or invalid, the API returns an error message with status 400.
-
-## Run it with Python
-
-Use Python 3.12 in an active virtual environment.
-
-```bash
-python -m pip install -r requirements.txt
-python -m unittest -v
-python model.py
-python -m flask --app app:create_app run --port 8000
-```
-
-I keep the [model training](model.py) and [API routes](app.py) in separate files. The API reads the measurements by name and puts them in the same order every time, even if the request sends the keys in a different order. The [tests](test_api.py) check that behavior along with a few bad requests.
+[Code walkthrough](docs/INTERVIEW_GUIDE.md). Implementation and documentation used AI assistance; the source, tests and recorded outputs make the decisions reviewable.

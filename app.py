@@ -1,16 +1,30 @@
 """Serve Iris species predictions through a small Flask API."""
 
 import math
+from pathlib import Path
 
 from flask import Flask, jsonify, request
 
-from model import FEATURES, fit_classifier
+from model import ARTIFACTS, FEATURES, load_artifact
 
 
-def create_app():
+def create_app(artifact_dir=ARTIFACTS):
     app = Flask(__name__)
     app.config["MAX_CONTENT_LENGTH"] = 4096
-    classifier, species, _, _ = fit_classifier()
+    bundle, metadata = load_artifact(artifact_dir)
+    classifier, species = bundle["classifier"], bundle["species"]
+
+    @app.get("/")
+    def playground():
+        return app.send_static_file("index.html")
+
+    @app.get("/metadata")
+    def model_metadata():
+        return jsonify(metadata)
+
+    @app.errorhandler(413)
+    def too_large(error):
+        return jsonify(error="Request exceeds the 4 KB limit."), 413
 
     @app.get("/health")
     def health():
@@ -37,7 +51,16 @@ def create_app():
                 return jsonify(error=f"{feature} must be a number greater than 0 and at most 100 cm."), 400
             measurements.append(number)
 
-        prediction = classifier.predict([measurements])[0]
-        return jsonify(species=str(species[prediction]))
+        scaled=classifier.named_steps["standardscaler"].transform([measurements])
+        distance=float(bundle["neighbors"].kneighbors(scaled)[0][0,-1])
+        review=distance>bundle["support_threshold"]
+        probabilities=classifier.predict_proba([measurements])[0]
+        prediction=int(probabilities.argmax())
+        return jsonify(species=None if review else str(species[prediction]),
+                       review_required=review,
+                       reason="Measurements are far from training support. Check centimetres versus millimetres." if review else "Within the recorded training support threshold.",
+                       model_version=metadata["model_version"],schema_version=metadata["schema_version"],
+                       units="centimetres",confidence=None if review else float(probabilities[prediction]),
+                       support_distance=distance,support_threshold=bundle["support_threshold"])
 
     return app

@@ -1,0 +1,8 @@
+{
+  "requests": 200,
+  "warmup_requests": 10,
+  "measurement": "Flask in-process test client; no network or concurrency",
+  "median_ms": 0.7300960000975465,
+  "p95_ms": 1.0851490001186903,
+  "model_version": "iris-logreg-bd5526fb5c31"
+}
