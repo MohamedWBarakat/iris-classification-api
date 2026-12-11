@@ -1,4 +1,6 @@
-# Iris Request Laboratory
+# Iris Classification API
+
+[![Project checks](https://github.com/dw733/iris-classification-api/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/iris-classification-api/actions/workflows/tests.yml)
 
 A prediction is useful only when its input contract is clear. I built this service to show what happens before and after a small classifier answers: input validation, a frozen model version, a separate training-support check and an inspectable response.
 
@@ -50,3 +52,5 @@ The image trains during the build and serves the saved artifact as a non-root us
 This is a small flower benchmark used to practise reliable inference engineering. The useful parts transfer to other data products: explicit units, stable contracts, versioned outputs and useful failure states. The dataset's size limits performance conclusions.
 
 [Code walkthrough](docs/INTERVIEW_GUIDE.md). Implementation and documentation used AI assistance; the source, tests and recorded outputs make the decisions reviewable.
+
+[Verification record](docs/VERIFICATION.md)
