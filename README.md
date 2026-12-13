@@ -4,7 +4,7 @@
 
 A prediction is useful only when its input contract is clear. I built this service to show what happens before and after a small classifier answers: input validation, a frozen model version, a separate training-support check and an inspectable response.
 
-The request playground includes a valid example, a 10× units mistake, a missing field and a Boolean measurement. Inputs far from training support request human review instead of returning a species.
+The request playground includes a valid example, a 10× units mistake, a missing field and a Boolean measurement. Inputs outside the training-support boundary are flagged for a person before use, and species predictions are withheld. This describes a routing policy; it does not claim that a person has already reviewed the flagged inputs.
 
 ## Run locally
 
