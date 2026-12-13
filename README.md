@@ -1,4 +1,4 @@
-# Iris Classification API
+# Iris API: Reject the Bad Input Before It Reaches the Model
 
 [![Project checks](https://github.com/dw733/iris-classification-api/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/iris-classification-api/actions/workflows/tests.yml)
 
