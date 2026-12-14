@@ -1,6 +1,8 @@
 # Iris API: Reject the Bad Input Before It Reaches the Model
 
-Student learning project developed with help from AI coding agents. I’m involved in developing the service and am continuing to review the code while learning and applying API validation, model serving and Docker.
+Student learning project.
+
+AI assistance.
 
 [![Project checks](https://github.com/dw733/iris-classification-api/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/iris-classification-api/actions/workflows/tests.yml)
 
@@ -53,6 +55,6 @@ The image trains during the build and serves the saved artifact as a non-root us
 
 This is a small flower benchmark used to practise reliable inference engineering. The useful parts transfer to other data products: explicit units, stable contracts, versioned outputs and useful failure states. The dataset's size limits performance conclusions.
 
-[Code walkthrough](docs/INTERVIEW_GUIDE.md). Implementation and documentation used AI assistance; the source, tests and recorded outputs make the decisions reviewable.
+[Code walkthrough](docs/INTERVIEW_GUIDE.md).
 
 [Verification record](docs/VERIFICATION.md)
