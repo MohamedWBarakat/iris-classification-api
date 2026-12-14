@@ -1,8 +1,10 @@
 # Iris API: Reject the Bad Input Before It Reaches the Model
 
+Student learning project with assisted development. I’m involved in developing the service and am continuing to review the code while learning and applying API validation, model serving and Docker.
+
 [![Project checks](https://github.com/dw733/iris-classification-api/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/iris-classification-api/actions/workflows/tests.yml)
 
-A prediction is useful only when its input contract is clear. I built this service to show what happens before and after a small classifier answers: input validation, a frozen model version, a separate training-support check and an inspectable response.
+A prediction is useful only when its input contract is clear. This service explores what happens before and after a small classifier answers: input validation, a frozen model version, a separate training-support check and an inspectable response.
 
 The request playground includes a valid example, a 10× units mistake, a missing field and a Boolean measurement. Inputs outside the training-support boundary are flagged for a person before use, and species predictions are withheld. This describes a routing policy; it does not claim that a person has already reviewed the flagged inputs.
 
