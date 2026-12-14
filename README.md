@@ -1,6 +1,6 @@
 # Iris API: Reject the Bad Input Before It Reaches the Model
 
-Student learning project with assisted development. I’m involved in developing the service and am continuing to review the code while learning and applying API validation, model serving and Docker.
+Student learning project developed with help from AI coding agents. I’m involved in developing the service and am continuing to review the code while learning and applying API validation, model serving and Docker.
 
 [![Project checks](https://github.com/dw733/iris-classification-api/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/iris-classification-api/actions/workflows/tests.yml)
 
