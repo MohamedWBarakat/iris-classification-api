@@ -2,7 +2,7 @@
 
 Enter millimetres where the classifier expects centimetres and see why the API withholds the prediction. The browser demo runs the exported scaler, classifier and neighbour check locally. Run Flask below to test the HTTP endpoints.
 
-[Download the interactive demo](https://github.com/dw733/iris-classification-api/raw/refs/heads/main/explore.html) · Open the saved HTML file in a browser.
+[**Test the classifier**](https://dw733.github.io/applied-data-science-portfolio/iris.html) · [Download HTML](https://github.com/dw733/iris-classification-api/raw/refs/heads/main/explore.html)
 
 ![Iris classification API interactive preview](preview.png)
 
