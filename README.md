@@ -1,8 +1,14 @@
-# Iris API: Reject the Bad Input Before It Reaches the Model
+# Iris classification API
 
-Student learning project.
+Enter millimetres where the classifier expects centimetres and see why the API withholds the prediction. The browser demo runs the exported scaler, classifier and neighbour check locally. Run Flask below to test the HTTP endpoints.
 
-I used AI assistance when I ran into problems or gaps in my knowledge.
+[Download the interactive demo](https://github.com/dw733/iris-classification-api/raw/refs/heads/main/explore.html) · Open the saved HTML file in a browser.
+
+![Iris classification API interactive preview](preview.png)
+
+Open [Swagger UI](http://127.0.0.1:8000/docs) when the server is running. Its interface loads from a CDN. The specification is available offline at `/openapi.json`. The service logs request IDs, response codes and handler duration. A per-process limit allows 300 prediction requests per client IP in a rolling minute.
+
+Run `python load_check.py` for the [eight-worker test and measurement stress cases](load.json). All 160 in-process requests returned the expected species with distinct IDs. This excludes network time.
 
 [![Project checks](https://github.com/dw733/iris-classification-api/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/iris-classification-api/actions/workflows/tests.yml)
 
@@ -58,3 +64,5 @@ This is a small flower benchmark used to practise reliable inference engineering
 [Code walkthrough](docs/INTERVIEW_GUIDE.md).
 
 [Verification record](docs/VERIFICATION.md)
+
+Independent project. AI assistance used for development and documentation.

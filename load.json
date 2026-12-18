@@ -1,0 +1,63 @@
+{
+  "workers": 8,
+  "requests": 160,
+  "unique_ids": 160,
+  "p95_ms": 13.14,
+  "cases": {
+    "unchanged": {
+      "confidence": 0.9808127381969144,
+      "model_version": "iris-logreg-bd5526fb5c31",
+      "reason": "Within the recorded training support threshold.",
+      "review_required": false,
+      "schema_version": "1.0",
+      "species": "setosa",
+      "support_distance": 0.23097652175228658,
+      "support_threshold": 1.7286940037253367,
+      "units": "centimetres"
+    },
+    "tenfold": {
+      "confidence": null,
+      "model_version": "iris-logreg-bd5526fb5c31",
+      "reason": "Measurements are far from training support. Check centimetres versus millimetres.",
+      "review_required": true,
+      "schema_version": "1.0",
+      "species": null,
+      "support_distance": 88.11428501561049,
+      "support_threshold": 1.7286940037253367,
+      "units": "centimetres"
+    },
+    "one field tenfold": {
+      "confidence": null,
+      "model_version": "iris-logreg-bd5526fb5c31",
+      "reason": "Measurements are far from training support. Check centimetres versus millimetres.",
+      "review_required": true,
+      "schema_version": "1.0",
+      "species": null,
+      "support_distance": 5.669429953599176,
+      "support_threshold": 1.7286940037253367,
+      "units": "centimetres"
+    },
+    "small change": {
+      "confidence": 0.9887565938199547,
+      "model_version": "iris-logreg-bd5526fb5c31",
+      "reason": "Within the recorded training support threshold.",
+      "review_required": false,
+      "schema_version": "1.0",
+      "species": "setosa",
+      "support_distance": 0.31445638225365463,
+      "support_threshold": 1.7286940037253367,
+      "units": "centimetres"
+    },
+    "mixed proportions": {
+      "confidence": null,
+      "model_version": "iris-logreg-bd5526fb5c31",
+      "reason": "Measurements are far from training support. Check centimetres versus millimetres.",
+      "review_required": true,
+      "schema_version": "1.0",
+      "species": null,
+      "support_distance": 3.6372167861315474,
+      "support_threshold": 1.7286940037253367,
+      "units": "centimetres"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Iris / Request laboratory</title><link rel="stylesheet" href="/static/style.css">
-<main><header><p class="eyebrow">Mohamed Barakat / Inference engineering</p><h1>Good predictions start with a clear request.</h1><p>Inspect the input contract, try a units mistake, and see which frozen model answered.</p></header>
+<main><header><p class="eyebrow">Mohamed Barakat / Inference engineering</p><h1>Good predictions start with a clear request.</h1><p>Inspect the input contract, try a units mistake, and see which frozen model answered.</p><a href="/docs">Swagger UI</a> · <a href="/openapi.json">OpenAPI JSON</a></header>
 <div class="cards" id="cards"></div><div class="grid"><section class="panel"><h2>Send a request</h2>
 <label for="example">Example</label><select id="example"><option value="valid">Valid centimetres</option><option value="units">Millimetre values sent as centimetres</option><option value="missing">Missing measurement</option><option value="boolean">Boolean instead of a number</option></select>
 <form id="requestForm"><p><label for="payload">JSON measurements</label></p><textarea id="payload" rows="12" spellcheck="false" style="width:100%;font:13px monospace;padding:12px" aria-describedby="contract"></textarea>

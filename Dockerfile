@@ -6,7 +6,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN python -m pip install --no-cache-dir -r requirements.txt
 
-COPY app.py model.py ./
+COPY app.py service.py model.py ./
 COPY static ./static
 RUN python model.py
 USER 10001:10001
