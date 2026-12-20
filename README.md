@@ -2,7 +2,7 @@
 
 Enter millimetres where the classifier expects centimetres and see why the API withholds the prediction. The browser demo runs the exported scaler, classifier and neighbour check locally. Run Flask below to test the HTTP endpoints.
 
-[**Test the classifier**](https://dw733.github.io/applied-data-science-portfolio/iris.html) · [Download HTML](https://github.com/dw733/iris-classification-api/raw/refs/heads/main/explore.html)
+[**Test the classifier**](https://mohamedwbarakat.github.io/applied-data-science-portfolio/iris.html) · [Download HTML](https://github.com/MohamedWBarakat/iris-classification-api/raw/refs/heads/main/explore.html)
 
 ![Iris classification API interactive preview](preview.png)
 
@@ -10,7 +10,7 @@ Open [Swagger UI](http://127.0.0.1:8000/docs) when the server is running. Its in
 
 Run `python load_check.py` for the [eight-worker test and measurement stress cases](load.json). All 160 in-process requests returned the expected species with distinct IDs. This excludes network time.
 
-[![Project checks](https://github.com/dw733/iris-classification-api/actions/workflows/tests.yml/badge.svg)](https://github.com/dw733/iris-classification-api/actions/workflows/tests.yml)
+[![Project checks](https://github.com/MohamedWBarakat/iris-classification-api/actions/workflows/tests.yml/badge.svg)](https://github.com/MohamedWBarakat/iris-classification-api/actions/workflows/tests.yml)
 
 A prediction is useful only when its input contract is clear. This service explores what happens before and after a small classifier answers: input validation, a frozen model version, a separate training-support check and an inspectable response.
 
