@@ -61,8 +61,6 @@ The image trains during the build and serves the saved artifact as a non-root us
 
 This is a small flower benchmark used to practise reliable inference engineering. The useful parts transfer to other data products: explicit units, stable contracts, versioned outputs and useful failure states. The dataset's size limits performance conclusions.
 
-[Code walkthrough](docs/INTERVIEW_GUIDE.md).
-
 [Verification record](docs/VERIFICATION.md)
 
-Independent project. AI assistance used for development and documentation.
+Independent project.
